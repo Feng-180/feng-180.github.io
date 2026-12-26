@@ -10,7 +10,9 @@
   <meta property="og:title" content="科学上网指南 | 风の魔法禁书録">
   <meta property="og:description" content="科学上网从入门到上手的完整指南">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="logo.png">
+  <meta property="og:url" content="https://xn--b9wx86di3h.top/guide.html">
+  <meta property="og:image" content="https://xn--b9wx86di3h.top/logo.png">
+  <link rel="canonical" href="https://xn--b9wx86di3h.top/guide.html">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +112,20 @@
     .hero-desc {
       color: #888;
       font-size: 0.9rem;
+    }
+
+    .hero-updated {
+      color: #555;
+      font-size: 0.75rem;
+      font-family: var(--font-code);
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    a.client-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
     }
 
     /* Section */
@@ -378,9 +394,10 @@
   <main class="container">
     <!-- Hero -->
     <div class="hero section" id="hero">
-      <div class="hero-badge">GUIDE v2.0</div>
+      <div class="hero-badge">GUIDE v3.0</div>
       <h1>科学上网指南</h1>
       <p class="hero-desc">从零开始，三步搞定科学上网</p>
+      <p class="hero-updated">最后更新：<time datetime="2026-12-26">2026 年 12 月 26 日</time></p>
     </div>
 
     <!-- Step 1: Get nodes -->
@@ -412,21 +429,21 @@
         <p>根据你的设备选择对应的客户端：</p>
 
         <div class="client-grid">
-          <div class="client-item">
+          <a class="client-item" href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank" rel="noopener noreferrer" aria-label="前往 Clash Verge 官方 GitHub 发布页下载">
             <div class="client-icon">💻</div>
             <div class="client-name">Clash Verge</div>
             <div class="client-platform">Windows / macOS</div>
-          </div>
-          <div class="client-item">
+          </a>
+          <a class="client-item" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener noreferrer" aria-label="前往 V2RayN 官方 GitHub 发布页下载">
             <div class="client-icon">🖥️</div>
             <div class="client-name">V2RayN</div>
             <div class="client-platform">Windows</div>
-          </div>
-          <div class="client-item">
+          </a>
+          <a class="client-item" href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener noreferrer" aria-label="前往 V2RayNG 官方 GitHub 发布页下载">
             <div class="client-icon">📱</div>
             <div class="client-name">V2RayNG</div>
             <div class="client-platform">Android</div>
-          </div>
+          </a>
           <div class="client-item">
             <div class="client-icon">🍎</div>
             <div class="client-name">Shadowrocket</div>
@@ -437,16 +454,19 @@
             <div class="client-name">Surfboard</div>
             <div class="client-platform">Android</div>
           </div>
-          <div class="client-item">
+          <a class="client-item" href="https://github.com/MatsuriDayo/NekoBoxForAndroid/releases" target="_blank" rel="noopener noreferrer" aria-label="前往 NekoBox 官方 GitHub 发布页下载">
             <div class="client-icon">🐱</div>
             <div class="client-name">NekoBox</div>
-            <div class="client-platform">Android</div>
-          </div>
+            <div class="client-platform">Android（维护有限，勿下应用商店同名包）</div>
+          </a>
         </div>
 
         <div class="highlight-box">
           💡 <strong>推荐：</strong>Windows 用户首选 <code>Clash Verge</code>，Android 用户首选 <code>V2RayNG</code>，iOS 用户使用
-          <code>Shadowrocket</code>。
+          <code>Shadowrocket</code>。点击上方卡片可直达官方 GitHub 发布页。
+        </div>
+        <div class="highlight-box">
+          ⚠️ <strong>只从官方渠道下载：</strong>开源客户端认准官方 GitHub Releases，iOS 认准 App Store，警惕搜索引擎广告里的仿冒安装包。
         </div>
       </div>
     </div>
@@ -515,6 +535,7 @@
     <p style="text-align:center;color:#ff0055;padding:20px;">本站需要 JavaScript 支持才能正常运行。</p>
   </noscript>
 
+  <script src="effects.js"></script>
   <script>
     // Loading
     window.addEventListener('load', function () {
@@ -590,12 +611,11 @@
           }
         }
       }
-      requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', init);
     init();
-    draw();
+    window.FengFX.loop(draw);
   </script>
 </body>
 

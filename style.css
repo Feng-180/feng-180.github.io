@@ -1,5 +1,5 @@
 /* ========================================
-   风の魔法禁书录 - 公共样式系统 v5.0
+   风の魔法禁书录 - 公共样式系统 v6.0
    ======================================== */
 
 /* CSS Variables */
@@ -93,4 +93,18 @@ noscript {
   padding: 20px;
   color: var(--pink);
   font-size: 14px;
+}
+/* Reduced motion: respect the visitor's system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

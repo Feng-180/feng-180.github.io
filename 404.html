@@ -8,6 +8,7 @@
   <meta name="author" content="Feng-180">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -169,6 +170,13 @@
     }
     @keyframes blink-text { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     @keyframes cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -206,6 +214,7 @@
     <div class="footer-text">风の魔法禁书录</div>
   </div>
 
+  <script src="effects.js"></script>
   <script>
     // Hide loading after page loads
     window.addEventListener('load', function() {
@@ -218,6 +227,7 @@
     var seconds = 10;
     var countdownEl = document.getElementById('countdown');
     var countdownTimer = setInterval(function() {
+      if (document.hidden) return;
       seconds--;
       countdownEl.textContent = seconds;
       if (seconds <= 0) {
@@ -298,12 +308,11 @@
         }
       }
       ctx.globalAlpha = 1;
-      requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', init);
     init();
-    draw();
+    window.FengFX.loop(draw);
   </script>
 </body>
 </html>

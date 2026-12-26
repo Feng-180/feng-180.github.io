@@ -10,8 +10,9 @@
     <meta property="og:title" content="风の魔法禁书录">
     <meta property="og:description" content="赛博朋克风格的数字时钟与秘密入口">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="logo.png">
-    <link rel="canonical" href="https://feng-180.github.io/">
+    <meta property="og:url" content="https://xn--b9wx86di3h.top/">
+    <meta property="og:image" content="https://xn--b9wx86di3h.top/logo.png">
+    <link rel="canonical" href="https://xn--b9wx86di3h.top/">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +185,7 @@
         <p>本站需要 JavaScript 支持才能正常运行。</p>
     </noscript>
 
+    <script src="effects.js"></script>
     <script>
         // Loading
         window.addEventListener('load', function () {
@@ -201,9 +203,12 @@
             var now = new Date();
             clockEl.textContent = now.toTimeString().split(' ')[0];
             dateEl.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + dayNames[now.getDay()];
-            requestAnimationFrame(updateClock);
         }
         updateClock();
+        setInterval(updateClock, 1000);
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) updateClock();
+        });
 
         // Secret trigger
         var count = 0;
@@ -292,12 +297,11 @@
                     }
                 }
             }
-            requestAnimationFrame(drawParticles);
         }
 
         window.addEventListener('resize', initParticles);
         initParticles();
-        drawParticles();
+        window.FengFX.loop(drawParticles);
     </script>
 </body>
 
