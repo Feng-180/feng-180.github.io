@@ -23,7 +23,6 @@
   <style>
     body {
       margin: 0;
-      background: #050505;
       color: #e0e0e0;
       font-family: var(--font-main);
       line-height: 1.7;
@@ -42,7 +41,7 @@
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: #050505;
+      background: #030712;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -83,7 +82,13 @@
     .hero {
       text-align: center;
       margin-bottom: 50px;
-      padding: 30px 0;
+      padding: 34px 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
 
     .hero-badge {
@@ -586,7 +591,7 @@
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         p.pulse += p.speed;
-        var alpha = 0.15 + Math.sin(p.pulse) * 0.1;
+        var alpha = 0.08 + Math.sin(p.pulse) * 0.05;
 
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;

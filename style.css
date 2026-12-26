@@ -1,10 +1,10 @@
 /* ========================================
-   风の魔法书 - 公共样式系统 v6.0
+   风の魔法书 - 公共样式系统 v6.1
    ======================================== */
 
 /* CSS Variables */
 :root {
-  --bg: #000000;
+  --bg: #020617;
   --text: #f5f5f7;
   --sub-text: #86868b;
   --accent: #00f2ff;
@@ -12,7 +12,11 @@
   --pink: #ff0055;
   --purple: #a855f7;
   --void: #05020a;
-  --card-bg: rgba(16, 20, 30, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg-strong: rgba(10, 16, 34, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --font-main: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-code: 'Consolas', 'Courier New', monospace;
@@ -27,10 +31,124 @@
 body {
   margin: 0;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 15% 8%, rgba(0, 242, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 12%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 95%, rgba(255, 0, 85, 0.09), transparent 65%),
+    linear-gradient(160deg, #020617 0%, #050816 48%, #0a0618 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ---------- v6.1 透明玻璃 + 星空 ---------- */
+/* 星空画布由 effects.js 注入，永远在内容之下 */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 玻璃拟态：半透明白 + 背景模糊 + 高光边框（body 前缀保证压过各页内联样式） */
+body .card,
+body .section-card,
+body .client-item,
+body .highlight-box,
+body .terminal-box,
+body .search-input,
+body .filter-btn,
+body .btn-copy-all,
+body .back-link,
+body .back-btn,
+body .scroll-top {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+body .card:hover,
+body .section-card:hover,
+body .client-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 242, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+body .modal-box,
+body #toast {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+body .link-box {
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  color: #9fb0c9;
+}
+
+body .modal-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 玻璃上的次级文字提亮，保证对比度 */
+body .card-sub,
+body .status-line,
+body .hero-desc,
+body .client-platform,
+body .error-msg {
+  color: #a8b3c7;
+}
+
+body .footer,
+body .footer-text,
+body .hero-updated,
+body .countdown {
+  color: #7c8aa5;
+}
+
+body .section-card p,
+body .tip-list li {
+  color: #c3cad8;
+}
+
+body .faq-a {
+  color: #aeb8ca;
+}
+
+body .terminal-box .dim {
+  color: #8b98b0;
+}
+
+body .update-time,
+body .stats-info,
+body .no-results {
+  color: #93a4bf;
+}
+
+body .filter-btn,
+body .btn-copy-all,
+body .btn {
+  color: #b6c2d9;
+}
+
+body .search-input::placeholder {
+  color: #7c8aa5;
 }
 
 /* Scrollbar */

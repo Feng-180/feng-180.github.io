@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <title>404 | 页面丢失</title>
   <style>
     :root {
@@ -23,20 +24,16 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--void); color: #fff;
+      color: #fff;
       font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       min-height: 100vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       overflow: hidden; user-select: none;
-      background-image:
-        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
-      background-size: 30px 30px;
     }
 
     body::before {
       content: ""; position: fixed; inset: 0; z-index: 900; pointer-events: none;
-      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%),
+      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.12) 50%),
         linear-gradient(90deg, rgba(255,0,0,0.06), rgba(0,255,0,0.02), rgba(0,0,255,0.06));
       background-size: 100% 2px, 3px 100%;
     }
@@ -45,7 +42,13 @@
 
     .container {
       position: relative; z-index: 10; text-align: center;
-      padding: 40px; max-width: 500px;
+      padding: 44px 40px; max-width: 500px; margin: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
 
     .error-code {
@@ -130,7 +133,7 @@
     /* Loading state */
     .loading-overlay {
       position: fixed; inset: 0;
-      background: var(--void);
+      background: #030712;
       display: flex; align-items: center; justify-content: center;
       z-index: 9999;
       transition: opacity 0.5s ease, visibility 0.5s ease;
