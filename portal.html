@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="风の魔法书 - 主控台 | 联系站长、魔法阵地、神秘节点、科学上网指南、项目痕迹">
+  <meta name="description" content="风の魔法书 - 主控台 | 联系站长、魔法阵地、神秘节点、科学上网指南">
   <meta name="author" content="Feng-180">
   <meta property="og:title" content="风の魔法书 | 主控台">
   <meta property="og:description" content="赛博朋克风格的个人导航主控台">
@@ -23,7 +23,6 @@
   <style>
     body {
       margin: 0;
-      background: #050505;
       color: #fff;
       font-family: var(--font-main);
       display: flex;
@@ -46,7 +45,7 @@
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: #050505;
+      background: #030712;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -177,38 +176,6 @@
 
     .card:nth-child(4) {
       animation-delay: 0.4s;
-    }
-
-    .card:nth-child(5) {
-      animation-delay: 0.5s;
-    }
-
-    /* Music toggle (bgm loads only on first click) */
-    .music-wrap {
-      margin-top: 28px;
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .music-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #888;
-      padding: 9px 20px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-family: var(--font-main);
-      cursor: pointer;
-      transition: 0.3s;
-      letter-spacing: 1px;
-    }
-
-    .music-btn:hover,
-    .music-btn.playing {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 16px rgba(0, 242, 255, 0.15);
     }
 
     @keyframes cardSlide {
@@ -455,17 +422,8 @@
       <span class="card-sub">解锁互联网自由</span>
     </a>
 
-    <a href="projects.html" class="card" aria-label="查看项目与痕迹">
-      <div class="card-icon">✨</div>
-      <span class="card-title">项目 / 痕迹</span>
-      <span class="card-sub">在世界留下存在过的痕迹</span>
-    </a>
   </nav>
 
-  <div class="music-wrap">
-    <button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="播放或暂停背景音乐">🎵 背景音乐：关</button>
-    <audio id="bgm" preload="none" loop data-src="bgm.mp3"></audio>
-  </div>
 
   <footer class="footer">风の魔法书 &copy; 2026</footer>
 
@@ -581,29 +539,6 @@
       setTimeout(function () { t.classList.remove('show'); }, 2000);
     }
 
-    // Background music: the 24MB file is only fetched after the first click
-    var bgm = document.getElementById('bgm');
-    var musicBtn = document.getElementById('musicBtn');
-    musicBtn.addEventListener('click', function () {
-      if (!bgm.src) {
-        bgm.src = bgm.getAttribute('data-src');
-      }
-      if (bgm.paused) {
-        bgm.play().then(function () {
-          musicBtn.textContent = '🎵 背景音乐：开';
-          musicBtn.classList.add('playing');
-          musicBtn.setAttribute('aria-pressed', 'true');
-        }).catch(function () {
-          showToast('音乐加载失败，请稍后再试', true);
-        });
-      } else {
-        bgm.pause();
-        musicBtn.textContent = '🎵 背景音乐：关';
-        musicBtn.classList.remove('playing');
-        musicBtn.setAttribute('aria-pressed', 'false');
-      }
-    });
-
     // Particle background
     var cvs = document.getElementById('bg-canvas');
     var ctx = cvs.getContext('2d');
@@ -633,7 +568,7 @@
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         p.pulse += p.speed;
-        var alpha = 0.2 + Math.sin(p.pulse) * 0.15;
+        var alpha = 0.10 + Math.sin(p.pulse) * 0.07;
 
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
