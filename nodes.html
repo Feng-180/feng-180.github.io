@@ -2,14 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05020a">
   <meta name="description" content="全球节点订阅库 - 实时更新的高速节点列表，支持一键复制和Clash导入。">
   <meta name="author" content="Feng-180">
   <meta property="og:title" content="风の数据流 | 节点订阅库">
   <meta property="og:description" content="全球节点订阅库，Matrix代码雨风格界面。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="logo.png">
+  <meta property="og:url" content="https://xn--b9wx86di3h.top/nodes.html">
+  <meta property="og:image" content="https://xn--b9wx86di3h.top/logo.png">
+  <link rel="canonical" href="https://xn--b9wx86di3h.top/nodes.html">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +79,16 @@
 
     .no-results { display: none; text-align: center; color: #555; font-family: var(--font-code); font-size: 12px; padding: 40px 0; z-index: 2; }
 
+
+    .filter-bar { width: 90%; max-width: 600px; z-index: 2; display: flex; gap: 8px; margin-bottom: 15px; }
+    .filter-btn { padding: 6px 16px; border: 1px solid #333; border-radius: 20px; color: #888; font-size: 11px; cursor: pointer; transition: 0.3s; background: transparent; font-family: var(--font-code); }
+    .filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .filter-btn.active { border-color: var(--cyan); color: #000; background: var(--cyan); font-weight: bold; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
     @keyframes cardFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .card { opacity: 0; animation: cardFadeIn 0.4s ease forwards; }
     .card:nth-child(1) { animation-delay: 0.05s; }
@@ -96,17 +108,24 @@
   <div class="header-group">
     <div class="status-badge">系统在线</div>
     <div class="page-title">全球节点订阅库</div>
-    <div class="update-time">最后更新：2026-12-26 02:02:46</div>
+    <div class="update-time">最后检测 / 更新：2026-12-26 22:00:11</div>
   </div>
 
   <div class="search-box">
     <span class="search-icon">&#9906;</span>
-    <input type="text" class="search-input" id="searchInput" placeholder="搜索节点..." oninput="filterNodes()">
+    <input type="text" class="search-input" id="searchInput" placeholder="搜索节点..." aria-label="搜索节点" oninput="filterNodes()">
+  </div>
+
+
+  <div class="filter-bar" role="group" aria-label="按状态筛选节点">
+    <button type="button" class="filter-btn active" data-status="all" onclick="setStatusFilter('all', this)">全部</button>
+    <button type="button" class="filter-btn" data-status="online" onclick="setStatusFilter('online', this)">只看在线</button>
+    <button type="button" class="filter-btn" data-status="offline" onclick="setStatusFilter('offline', this)">只看离线</button>
   </div>
 
   <div class="stats-bar">
-    <div class="stats-info">节点：<span id="nodeCount">12</span> / <span id="totalCount">12</span></div>
-    <button class="btn-copy-all" onclick="copyAllLinks()">复制全部链接</button>
+    <div class="stats-info">节点：<span id="nodeCount">11</span> / <span id="totalCount">11</span> · 在线：<span id="onlineCount">-</span></div>
+    <button type="button" class="btn-copy-all" onclick="copyAllLinks()">复制全部链接</button>
   </div>
 
   <div class="card-grid" id="cardGrid">
@@ -223,38 +242,6 @@
       </div>
     </div>
 
-    <div class="card offline">
-      <div class="c-top">
-        <span class="c-name">全球节点_自动抓取</span>
-        <span class="c-tag offline">离线</span>
-      </div>
-      <div class="link-box" onclick="copyText('https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray</div>
-      <div class="btn-row">
-        <div class="btn" onclick="copyText('https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">📋 复制链接</div>
-        <a class="btn clash" href="clash://install-config?url=https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray">⚡ Clash</a>
-        <div class="btn rocket" onclick="openRocket('https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">🚀 小火箭</div>
-        <div class="btn v2ray" onclick="openClient('v2rayng://install-sub?url=','https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">🛡️ V2RayN</div>
-        <div class="btn surge" onclick="openClient('surge3:///install-config?url=','https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">🌊 Surge</div>
-        <div class="btn quanx" onclick="openClient('quantumult-x:///update-configuration?remote-resource=','https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray')">📡 QuanX</div>
-      </div>
-    </div>
-
-    <div class="card offline">
-      <div class="c-top">
-        <span class="c-name">Epodonios_全协议聚合</span>
-        <span class="c-tag offline">离线</span>
-      </div>
-      <div class="link-box" onclick="copyText('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt</div>
-      <div class="btn-row">
-        <div class="btn" onclick="copyText('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">📋 复制链接</div>
-        <a class="btn clash" href="clash://install-config?url=https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt">⚡ Clash</a>
-        <div class="btn rocket" onclick="openRocket('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">🚀 小火箭</div>
-        <div class="btn v2ray" onclick="openClient('v2rayng://install-sub?url=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">🛡️ V2RayN</div>
-        <div class="btn surge" onclick="openClient('surge3:///install-config?url=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">🌊 Surge</div>
-        <div class="btn quanx" onclick="openClient('quantumult-x:///update-configuration?remote-resource=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt')">📡 QuanX</div>
-      </div>
-    </div>
-
     <div class="card">
       <div class="c-top">
         <span class="c-name">V2RayAggregator_聚合去重</span>
@@ -287,19 +274,35 @@
       </div>
     </div>
 
-    <div class="card offline">
+    <div class="card">
       <div class="c-top">
-        <span class="c-name">Epodonios_Base64精简</span>
-        <span class="c-tag offline">离线</span>
+        <span class="c-name">NoMoreWalls_完整列表</span>
+        <span class="c-tag active">在线</span>
       </div>
-      <div class="link-box" onclick="copyText('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt</div>
+      <div class="link-box" onclick="copyText('https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt</div>
       <div class="btn-row">
-        <div class="btn" onclick="copyText('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">📋 复制链接</div>
-        <a class="btn clash" href="clash://install-config?url=https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt">⚡ Clash</a>
-        <div class="btn rocket" onclick="openRocket('https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">🚀 小火箭</div>
-        <div class="btn v2ray" onclick="openClient('v2rayng://install-sub?url=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">🛡️ V2RayN</div>
-        <div class="btn surge" onclick="openClient('surge3:///install-config?url=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">🌊 Surge</div>
-        <div class="btn quanx" onclick="openClient('quantumult-x:///update-configuration?remote-resource=','https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt')">📡 QuanX</div>
+        <div class="btn" onclick="copyText('https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">📋 复制链接</div>
+        <a class="btn clash" href="clash://install-config?url=https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt">⚡ Clash</a>
+        <div class="btn rocket" onclick="openRocket('https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">🚀 小火箭</div>
+        <div class="btn v2ray" onclick="openClient('v2rayng://install-sub?url=','https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">🛡️ V2RayN</div>
+        <div class="btn surge" onclick="openClient('surge3:///install-config?url=','https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">🌊 Surge</div>
+        <div class="btn quanx" onclick="openClient('quantumult-x:///update-configuration?remote-resource=','https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt')">📡 QuanX</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="c-top">
+        <span class="c-name">SubCrawler_VLESS聚合</span>
+        <span class="c-tag active">在线</span>
+      </div>
+      <div class="link-box" onclick="copyText('https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless</div>
+      <div class="btn-row">
+        <div class="btn" onclick="copyText('https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">📋 复制链接</div>
+        <a class="btn clash" href="clash://install-config?url=https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless">⚡ Clash</a>
+        <div class="btn rocket" onclick="openRocket('https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">🚀 小火箭</div>
+        <div class="btn v2ray" onclick="openClient('v2rayng://install-sub?url=','https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">🛡️ V2RayN</div>
+        <div class="btn surge" onclick="openClient('surge3:///install-config?url=','https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">🌊 Surge</div>
+        <div class="btn quanx" onclick="openClient('quantumult-x:///update-configuration?remote-resource=','https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless')">📡 QuanX</div>
       </div>
     </div>
 
@@ -311,6 +314,7 @@
 
   <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
 
+  <script src="effects.js"></script>
   <script>
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
@@ -333,9 +337,8 @@
         if(drops[i]*fontSize > height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
-      requestAnimationFrame(draw);
     }
-    draw(); window.addEventListener('resize', ()=>{ width=canvas.width=window.innerWidth; height=canvas.height=window.innerHeight; });
+    window.FengFX.loop(draw); window.addEventListener('resize', ()=>{ width=canvas.width=window.innerWidth; height=canvas.height=window.innerHeight; });
 
     async function copyText(text) {
       const t = document.getElementById('toast');
@@ -372,6 +375,14 @@
       setTimeout(()=>t.classList.remove('show'), 2500);
     }
 
+    let statusFilter = 'all';
+
+    function setStatusFilter(status, btn) {
+      statusFilter = status;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      filterNodes();
+    }
+
     function filterNodes() {
       const keyword = document.getElementById('searchInput').value.toLowerCase();
       const cards = document.querySelectorAll('#cardGrid .card');
@@ -379,13 +390,19 @@
       cards.forEach(card => {
         const name = card.querySelector('.c-name').textContent.toLowerCase();
         const link = card.querySelector('.link-box').textContent.toLowerCase();
-        const match = name.includes(keyword) || link.includes(keyword);
+        const isOffline = card.classList.contains('offline');
+        const matchKeyword = name.includes(keyword) || link.includes(keyword);
+        const matchStatus = statusFilter === 'all' || (statusFilter === 'offline') === isOffline;
+        const match = matchKeyword && matchStatus;
         card.style.display = match ? '' : 'none';
         if (match) visibleCount++;
       });
       document.getElementById('nodeCount').textContent = visibleCount;
       document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
     }
+
+    document.getElementById('onlineCount').textContent =
+      document.querySelectorAll('#cardGrid .card:not(.offline)').length;
 
     async function copyAllLinks() {
       const cards = document.querySelectorAll('#cardGrid .card');

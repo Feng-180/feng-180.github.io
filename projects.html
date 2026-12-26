@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="风の魔法书 - 项目与痕迹 | Feng-180 的公开项目时间线">
+  <meta name="author" content="Feng-180">
+  <meta property="og:title" content="项目 / 痕迹 | 风の魔法书">
+  <meta property="og:description" content="在世界留下存在过的痕迹 —— Feng-180 的公开项目时间线">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xn--b9wx86di3h.top/projects.html">
+  <meta property="og:image" content="https://xn--b9wx86di3h.top/logo.png">
+  <link rel="canonical" href="https://xn--b9wx86di3h.top/projects.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>项目 / 痕迹 | 风の魔法书</title>
+  <style>
+    body {
+      margin: 0;
+      background: #050505;
+      color: #fff;
+      font-family: var(--font-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%);
+      background-size: 100% 3px;
+      opacity: 0.2;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-family: var(--font-code);
+      color: #000;
+      background: var(--cyan);
+      padding: 3px 10px;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin: 0 0 12px;
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan), 0 0 30px rgba(0, 242, 255, 0.3);
+    }
+
+    .hero-desc {
+      color: #888;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 26px;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--cyan), var(--purple), var(--pink));
+      opacity: 0.5;
+    }
+
+    .timeline li {
+      position: relative;
+      margin-bottom: 18px;
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .timeline li:nth-child(1) { animation-delay: 0.05s; }
+    .timeline li:nth-child(2) { animation-delay: 0.15s; }
+    .timeline li:nth-child(3) { animation-delay: 0.25s; }
+    .timeline li:nth-child(4) { animation-delay: 0.35s; }
+    .timeline li:nth-child(5) { animation-delay: 0.45s; }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #050505;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+    }
+
+    .project-card {
+      display: block;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      background: rgba(0, 242, 255, 0.05);
+      border-color: rgba(0, 242, 255, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 242, 255, 0.1);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      color: #666;
+      letter-spacing: 1px;
+    }
+
+    .project-lang {
+      color: var(--purple);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .project-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+      word-break: break-all;
+    }
+
+    .project-desc {
+      color: #999;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .project-thumb {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      object-position: center 42%;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .back-wrap {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 12px 30px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 25px rgba(0, 242, 255, 0.3);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.75rem;
+      color: #333;
+      letter-spacing: 1px;
+    }
+  </style>
+  <noscript>
+    <style>
+      .timeline li {
+        opacity: 1 !important;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-badge">PROJECTS / TRACES</div>
+      <h1>项目 / 痕迹</h1>
+      <p class="hero-desc">在世界留下存在过的痕迹</p>
+    </header>
+
+    <ol class="timeline" aria-label="项目时间线">
+      <li>
+        <a class="project-card" href="https://github.com/Feng-180/nutrition-optimizer" target="_blank"
+          rel="noopener noreferrer" aria-label="在 GitHub 查看 nutrition-optimizer">
+          <div class="project-meta"><time datetime="2026-04">2026.04</time><span class="project-lang">TypeScript</span></div>
+          <h2 class="project-name">nutrition-optimizer</h2>
+          <p class="project-desc">营养优化工具，用代码把吃这件事算明白。</p>
+        </a>
+      </li>
+      <li>
+        <a class="project-card" href="https://github.com/Feng-180/my-ai-site-pro" target="_blank"
+          rel="noopener noreferrer" aria-label="在 GitHub 查看 my-ai-site-pro">
+          <div class="project-meta"><time datetime="2026-03">2026.03</time><span class="project-lang">HTML</span></div>
+          <h2 class="project-name">my-ai-site-pro</h2>
+          <p class="project-desc">AI 网站的进阶版，在初版基础上继续折腾。</p>
+        </a>
+      </li>
+      <li>
+        <a class="project-card" href="https://github.com/Feng-180/my-ai-site" target="_blank"
+          rel="noopener noreferrer" aria-label="在 GitHub 查看 my-ai-site">
+          <div class="project-meta"><time datetime="2025-12">2025.12</time><span class="project-lang">HTML</span></div>
+          <h2 class="project-name">my-ai-site</h2>
+          <p class="project-desc">AI 网站初版，一切的起点之一。</p>
+        </a>
+      </li>
+      <li>
+        <a class="project-card" href="https://github.com/Feng-180/links" target="_blank"
+          rel="noopener noreferrer" aria-label="在 GitHub 查看 links 资源存放站">
+          <div class="project-meta"><time datetime="2025-12">2025.12</time><span class="project-lang">HTML</span></div>
+          <h2 class="project-name">links</h2>
+          <p class="project-desc">我的资源存放站，把好东西都收在这里。</p>
+        </a>
+      </li>
+      <li>
+        <a class="project-card" href="portal.html" aria-label="回到本站主控台">
+          <img class="project-thumb" src="logo.png" alt="风の魔法书的卡牌标志" loading="lazy" decoding="async">
+          <div class="project-meta"><time datetime="2025-12">2025.12 — 至今</time><span class="project-lang">HTML</span></div>
+          <h2 class="project-name">风の魔法书（本站）</h2>
+          <p class="project-desc">时钟入口、主控台、指南与节点库，持续更新中。你正在看的，就是这条痕迹本身。</p>
+        </a>
+      </li>
+    </ol>
+
+    <div class="back-wrap">
+      <a href="portal.html" class="back-link">返回主控台</a>
+    </div>
+
+    <footer class="footer">风の魔法书 &copy; 2026</footer>
+  </main>
+
+  <noscript>
+    <p style="text-align:center;color:#ff0055;padding:20px;">本站需要 JavaScript 支持才能正常运行，项目链接仍可正常点击。</p>
+  </noscript>
+
+  <script src="effects.js"></script>
+  <script>
+    // Particle background（后台暂停 / 减少动态效果由 effects.js 统一处理）
+    var cvs = document.getElementById('bg-canvas');
+    var ctx = cvs.getContext('2d');
+    var w, h, pts = [];
+
+    function initBg() {
+      w = cvs.width = window.innerWidth;
+      h = cvs.height = window.innerHeight;
+      pts = [];
+      var count = w < 600 ? 20 : 40;
+      for (var i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          size: Math.random() * 1.2 + 0.3,
+          pulse: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.01 + 0.005,
+          color: Math.random() > 0.5 ? '168, 85, 247' : '0, 242, 255'
+        });
+      }
+    }
+
+    function drawBg() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.pulse += p.speed;
+        var alpha = 0.2 + Math.sin(p.pulse) * 0.15;
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + p.color + ', ' + alpha + ')';
+        ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var p2 = pts[j];
+          var dx = p.x - p2.x, dy = p.y - p2.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(0, 242, 255, ' + (0.06 * (1 - dist / 140)) + ')';
+            ctx.lineWidth = 0.4;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    window.addEventListener('resize', initBg);
+    initBg();
+    window.FengFX.loop(drawBg);
+  </script>
+</body>
+
+</html>
