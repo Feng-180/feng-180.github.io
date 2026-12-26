@@ -1,6 +1,6 @@
 # 节点源配置
 # 格式：名称#订阅链接
-# 以下为 v5.1 全网精选高质量稳定源（12 源订阅池）
+# 以下为 v6.0 精选源（2026-12-26 检测更新，11 源订阅池）
 
 # === 经典稳定源 ===
 SSR_高速订阅聚合#https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray
@@ -10,10 +10,9 @@ Ermaozi_混合节点#https://raw.githubusercontent.com/ermaozi/get_subscribe/mai
 Chengaopan_公共合并节点#https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.txt
 FreeFQ_每日更新#https://raw.githubusercontent.com/freefq/free/master/v2
 Ripao_免费节点#https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
-全球节点_自动抓取#https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray
 
 # === 新增高速源 ===
-Epodonios_全协议聚合#https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt
 V2RayAggregator_聚合去重#https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt
 NoMoreWalls_精选去墙#https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt
-Epodonios_Base64精简#https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_base64_Sub.txt
+NoMoreWalls_完整列表#https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt
+SubCrawler_VLESS聚合#https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless
